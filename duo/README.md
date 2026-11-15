@@ -62,4 +62,6 @@ Dans Listes XLSX, chaque classe active dispose du bouton « Effacer l’ancienne
 ## Ajouter un élève et changer sa classe
 Dans Élèves & copies, « Ajouter un élève » demande le nom complet, la classe et un code facultatif. L’élève devient immédiatement disponible dans la liste de connexion de sa classe. « Changer de classe » déplace la fiche existante ; son identifiant, ses copies, ses notes et ses chronomètres sont conservés. Les identités déjà présentes dans la destination sont signalées sans fusion automatique.
 
-« Liste actuelle CSV » exporte les élèves actifs et leurs deux notes dans la classe actuelle, y compris les ajouts manuels. Les fichiers XLSX d’origine conservent leurs lignes ; la note d’un élève déplacé n’est plus écrite dans une ligne de son ancienne classe. Pour un XLSX actualisé, importer le fichier de classe mis à jour.
+« Liste actuelle Excel » exporte au format XLSX les élèves actifs et leurs deux notes dans la classe actuelle, y compris les ajouts manuels. Les fichiers XLSX d’origine conservent leurs lignes ; la note d’un élève déplacé n’est plus écrite dans une ligne de son ancienne classe. Pour un XLSX actualisé, importer le fichier de classe mis à jour.
+
+Les classes, groupes et codes sont des cellules texte ; les noms arabes et les accents sont conservés en Unicode. Les notes remises sont des nombres, les notes absentes restent vides.

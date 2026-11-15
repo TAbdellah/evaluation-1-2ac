@@ -4,7 +4,7 @@ function _openStudentDialog(studentId=''){
  let dialog=document.getElementById('student-management-dialog');
  if(!dialog){dialog=document.createElement('dialog');dialog.id='student-management-dialog';dialog.style.cssText='width:min(560px,94vw);border:0;border-radius:18px;padding:28px;max-height:90vh;overflow:auto';document.body.appendChild(dialog);}
  const current=student?.className||ji||'';
- dialog.innerHTML='<form id="student-management-form" data-student-id="'+Ze(studentId)+'"><h2>'+(student?'Changer de classe':'Ajouter un élève')+'</h2>'+(student?'<p dir="auto"><strong>'+Ze(student.name)+'</strong> · Classe actuelle '+Ze(student.className)+'</p><p>Les copies, notes et temps restants sont conservés.</p>':'<label for="new-student-name">Nom complet</label><input id="new-student-name" name="name" type="text" maxlength="150" required autocomplete="off" dir="auto" style="width:100%"><label for="new-student-code">Code élève ou Massar facultatif</label><input id="new-student-code" name="code" type="text" maxlength="80" autocomplete="off" style="width:100%">')+'<label for="new-student-class">'+(student?'Nouvelle classe':'Classe')+'</label><select id="new-student-class" name="className" required style="width:100%"><option value="">Choisir…</option>'+Array.from({length:9},(_,i)=>'2/'+(i+1)).map(c=>'<option value="'+c+'" '+(c===current?'selected':'')+' '+(student&&c===student.className?'disabled':'')+'>'+c+'</option>').join('')+'</select><p id="student-management-error" class="notice error" role="alert" hidden></p><p class="muted" style="font-size:12px">La liste actuelle CSV tient compte des ajouts et changements de classe. Le fichier Excel d’origine conserve ses lignes.</p><div class="row" style="margin-top:18px"><button type="button" class="btn light" data-cancel-student>Annuler</button><button type="submit" class="btn dark">'+(student?'Enregistrer la nouvelle classe':'Ajouter l’élève')+'</button></div></form>';
+ dialog.innerHTML='<form id="student-management-form" data-student-id="'+Ze(studentId)+'"><h2>'+(student?'Changer de classe':'Ajouter un élève')+'</h2>'+(student?'<p dir="auto"><strong>'+Ze(student.name)+'</strong> · Classe actuelle '+Ze(student.className)+'</p><p>Les copies, notes et temps restants sont conservés.</p>':'<label for="new-student-name">Nom complet</label><input id="new-student-name" name="name" type="text" maxlength="150" required autocomplete="off" dir="auto" style="width:100%"><label for="new-student-code">Code élève ou Massar facultatif</label><input id="new-student-code" name="code" type="text" maxlength="80" autocomplete="off" style="width:100%">')+'<label for="new-student-class">'+(student?'Nouvelle classe':'Classe')+'</label><select id="new-student-class" name="className" required style="width:100%"><option value="">Choisir…</option>'+Array.from({length:9},(_,i)=>'2/'+(i+1)).map(c=>'<option value="'+c+'" '+(c===current?'selected':'')+' '+(student&&c===student.className?'disabled':'')+'>'+c+'</option>').join('')+'</select><p id="student-management-error" class="notice error" role="alert" hidden></p><p class="muted" style="font-size:12px">La liste actuelle Excel tient compte des ajouts et changements de classe. Le fichier Excel d’origine conserve ses lignes.</p><div class="row" style="margin-top:18px"><button type="button" class="btn light" data-cancel-student>Annuler</button><button type="submit" class="btn dark">'+(student?'Enregistrer la nouvelle classe':'Ajouter l’élève')+'</button></div></form>';
  dialog.showModal();
  dialog.querySelector(student?'select':'input').focus();
 }
@@ -22,10 +22,12 @@ document.addEventListener('submit',async e=>{
  }catch(err){error.textContent=err.message;error.hidden=false;}
  finally{button.disabled=false;lh=false;}
 });
-function _exportCurrentRoster(){
+async function _exportCurrentRoster(){
  const students=ni.students.filter(s=>s.active!==false&&(!ji||s.className===ji));
  if(!students.length){HA('Aucun élève actif dans cette sélection.');return;}
- const cell=v=>{let text=String(v??'');if(/^[\s]*[=+@-]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"';};
- const rows=[['Classe','Nom complet','Code élève','Groupe','Évaluation 1 sur 20','Évaluation 2 sur 20'],...students.map(s=>[s.className,s.name,s.code,s.group,...[1,2].map(exam=>{const a=s.attempts.find(a=>a.exam===exam&&a.status==='submitted');return a?String(a.score).replace('.',','):'';})])];
- Tg(new Blob(['\uFEFFsep=;\r\n'+rows.map(r=>r.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'Liste_actuelle_'+(ji?ji.replace('/','-'):'toutes_classes')+'.csv');
+ try{
+  const archive=await x3(_rosterXlsxEntries(students));
+  const workbook=new Blob([archive],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  Tg(workbook,'Liste_actuelle_'+(ji?ji.replace('/','-'):'toutes_classes')+'.xlsx');
+ }catch(error){HA('Export Excel impossible. Réessayez.');}
 }
