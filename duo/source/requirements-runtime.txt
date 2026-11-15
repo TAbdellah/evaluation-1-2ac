@@ -18,3 +18,20 @@ async function _deleteCopies(button){
    ds.clear();HA('Copies supprimées. Les élèves concernés peuvent recommencer.');
  }finally{lh=false;button.disabled=false;await cc();}
 }
+
+function _classListsHTML(){
+ const classes=ni.classLists||[...new Set(ni.students.filter(s=>s.active!==false).map(s=>s.className))].map(className=>({className,count:ni.students.filter(s=>s.className===className&&s.active!==false).length}));
+ const rows=classes.filter(c=>!ji||c.className===ji);
+ return '<section class="panel" style="margin-bottom:20px"><h3>Listes de classe actives</h3><p class="muted">Effacer une ancienne liste retire ses noms de la connexion élève. Les copies et les fichiers XLSX originaux sont conservés. Importez ensuite la nouvelle liste.</p>'+rows.map(c=>'<div class="workbook"><div><strong>Classe '+Ze(c.className)+'</strong><small>'+c.count+' élève(s)</small></div><button class="btn light small" data-clear-class="'+Ze(c.className)+'">Effacer l’ancienne liste</button></div>').join('')+(rows.length?'':'<p>Aucune liste active pour cette sélection.</p>')+'</section>';
+}
+async function _clearClassList(button){
+ const className=button.dataset.clearClass;
+ if(!/^2\/[1-9]$/.test(className))return;
+ const count=(ni.classLists||[]).find(c=>c.className===className)?.count||ni.students.filter(s=>s.className===className&&s.active!==false).length;
+ if(!await Mg('Effacer l’ancienne liste de '+className+' ?',count+' noms seront retirés de la sélection des élèves. Les copies et notes existantes ainsi que les fichiers XLSX originaux sont conservés. Les autres classes ne sont pas modifiées. Vous pourrez importer une nouvelle liste.','Effacer cette liste'))return;
+ button.disabled=true;lh=true;
+ try{
+  const result=await ps('clear_class_list',{className,confirmation:'EFFACER '+className});
+  ds.clear();HA(result.count+' nom(s) retiré(s). Vous pouvez importer la nouvelle liste.');
+ }finally{lh=false;button.disabled=false;await cc();}
+}

@@ -5,4 +5,9 @@ export function integrateRequirements(replaceOnce) {
   replaceOnce('<button class="linkbtn" data-clear-selection>', '<button class="btn small light" data-delete-selection>Supprimer les copies sélectionnées</button><button class="linkbtn" data-clear-selection>');
   replaceOnce('<td><button class="linkbtn" data-reset="${e.id}"', '<td><button class="btn light small" data-delete-copies="${e.id}" ${e.sessionId?"":"disabled"}>Supprimer les copies</button> <button class="linkbtn" data-reset="${e.id}"');
   replaceOnce('if(e.dataset.reset){','if(e.hasAttribute("data-delete-selection")||e.dataset.deleteCopies){await _deleteCopies(e);return}if(e.dataset.reset){');
+  replaceOnce('function K3(){return', 'function K3(){return _classListsHTML()+');
+  replaceOnce('if(e.dataset.reset){','if(e.dataset.clearClass){await _clearClassList(e);return}if(e.dataset.reset){');
+  replaceOnce('A.alreadyImported?', 'A.reactivated?"Liste réactivée. Les copies existantes sont conservées.":A.alreadyImported?');
+  replaceOnce('<strong dir="auto">${Ze(e.name)}</strong><small>', '<strong dir="auto">${Ze(e.name)}</strong>${e.active===false?\'<small>Ancienne liste · copies conservées</small>\':""}<small>');
 }
+

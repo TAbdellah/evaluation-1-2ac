@@ -55,3 +55,6 @@ Les sources du nouveau module se trouvent dans source/. Le script source/build.m
 La remise manuelle exige une réponse à chaque question et une tentative de chaque manipulation. Une réponse erronée reste acceptée. La page indique les éléments manquants et ouvre le premier exercice incomplet. Le serveur vérifie également cette règle. À la fin des 15 minutes, la copie est toujours clôturée automatiquement avec les réponses enregistrées.
 
 Dans « Élèves & copies », le bouton « Supprimer les copies » retire les deux évaluations de l’élève après confirmation. Les cases de sélection permettent aussi une suppression groupée. La liste de classe et les fichiers XLSX originaux sont conservés ; l’élève peut recommencer. Cette action exige une session professeur valide.
+
+## Remplacer une ancienne liste de classe
+Dans Listes XLSX, chaque classe active dispose du bouton « Effacer l’ancienne liste ». Après confirmation, les noms ne sont plus proposés aux élèves. Les copies, notes et fichiers d’origine sont conservés ; les anciennes copies restent visibles dans Élèves & copies avec une mention dédiée. Les autres classes restent actives. Importer une nouvelle liste réactive les élèves correspondants sans effacer leurs copies ; réimporter le même fichier réactive sa liste. La suppression des copies reste une action séparée.
