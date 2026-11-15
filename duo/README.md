@@ -58,3 +58,8 @@ Dans « Élèves & copies », le bouton « Supprimer les copies » retire les de
 
 ## Remplacer une ancienne liste de classe
 Dans Listes XLSX, chaque classe active dispose du bouton « Effacer l’ancienne liste ». Après confirmation, les noms ne sont plus proposés aux élèves. Les copies, notes et fichiers d’origine sont conservés ; les anciennes copies restent visibles dans Élèves & copies avec une mention dédiée. Les autres classes restent actives. Importer une nouvelle liste réactive les élèves correspondants sans effacer leurs copies ; réimporter le même fichier réactive sa liste. La suppression des copies reste une action séparée.
+
+## Ajouter un élève et changer sa classe
+Dans Élèves & copies, « Ajouter un élève » demande le nom complet, la classe et un code facultatif. L’élève devient immédiatement disponible dans la liste de connexion de sa classe. « Changer de classe » déplace la fiche existante ; son identifiant, ses copies, ses notes et ses chronomètres sont conservés. Les identités déjà présentes dans la destination sont signalées sans fusion automatique.
+
+« Liste actuelle CSV » exporte les élèves actifs et leurs deux notes dans la classe actuelle, y compris les ajouts manuels. Les fichiers XLSX d’origine conservent leurs lignes ; la note d’un élève déplacé n’est plus écrite dans une ligne de son ancienne classe. Pour un XLSX actualisé, importer le fichier de classe mis à jour.
